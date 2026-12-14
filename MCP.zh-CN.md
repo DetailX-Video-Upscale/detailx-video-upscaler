@@ -1,6 +1,6 @@
 # 将 DetailX 连接到 AI 助手
 
-[产品介绍](README.zh-CN.md) · [English](MCP.md) · [在线接入页](https://www.detail-x.ai/integrations/mcp)
+[产品介绍](README.zh-CN.md) · [English](MCP.md) · [API 与 MCP 总览](https://www.detail-x.ai/api-mcp/) · [在线接入页](https://www.detail-x.ai/integrations/mcp)
 
 DetailX 提供远程 MCP 服务，让助手查找视频素材、查询积分、估算增强费用、提交已授权任务并获取结果。
 
@@ -82,14 +82,17 @@ claude
 ## 3. 估价、确认、增强
 
 1. 调用 `get_capabilities`，通过 `list_uploads` / `get_upload` 选择可用输入。
-2. 选择输出参数：分辨率为 `720p`、`1080p`、`2K`、`4K`；帧率为 `-1`（原帧率）、`24`、`30`、`60`。可选增强参数以实时能力为准。
+2. 选择输出参数：
+   - 引擎模式 `mode`：`professional`（DetailX 专业版，默认）、`plus`（DetailX Plus，0.5× 积分成本）或 `cinema`（DetailX 影视版，`4K`–`12K`，要求输入视频 `≥ 1K`，即长边 `≥ 1920` 或短边 `≥ 1080`）。
+   - 分辨率 `resolution`：`720p`、`1080p`、`2K`、`4K`（`cinema` 模式支持 `4K`–`12K`）；帧率 `fps`：`-1`（原帧率）、`24`、`30`、`60`。
+   - 可选画质微调（0 附加费）：`detail_enhance`（仅 `professional`）、`cinema_sharpness`（`0` / `0.25` / `0.5` / `0.75` / `1.0`，仅 `cinema`）、`light_correct` 与 `flow_smooth`（`professional` 与 `plus`）、`trajectory_smooth`（相机平滑，三模式均支持）。具体以 `get_capabilities` 实时返回为准。
 3. 调用 `estimate_generation`，向用户展示素材、参数、预计积分 `credits` 和价格版本 `pricing_revision_id`。
 4. 用户授权生成后，调用 `create_generation`，使用相同参数，将报价的 `credits` 原样作为 `expected_credits`，同时携带 `pricing_revision_id` 与预先保存的 `idempotency_key`。
 5. 使用 `get_generation` 查询同一任务直至完成或失败，再返回可用结果链接。已受理不等于已完成。
 
 对话示例：
 
-> 把 “interview.mp4” 按 4K、30 FPS、开启颜色保持估价，提交前先告诉我所需积分。
+> 把 “interview.mp4” 按 DetailX Professional 模式、4K、30 FPS、开启细节增强与相机平滑估价，提交前先告诉我所需积分。
 
 > 按刚才的素材、参数和报价生成一次，保存幂等键，持续查询同一条任务直到完成。
 
@@ -163,4 +166,4 @@ claude mcp remove --scope local detailx
 | 价格发生变化 | 重新报价并确认后再提交。 |
 | 达到并发或频率限制 | 查询容量，遵守 `Retry-After`，不要反复创建任务。 |
 
-[返回产品介绍](README.zh-CN.md) · [在线帮助](https://www.detail-x.ai/help/mcp) · [联系支持](mailto:support@detail-x.ai)
+[返回产品介绍](README.zh-CN.md) · [API 与 MCP 总览](https://www.detail-x.ai/api-mcp/) · [在线帮助](https://www.detail-x.ai/help/mcp) · [联系支持](mailto:support@detail-x.ai)
