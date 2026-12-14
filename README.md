@@ -1,15 +1,18 @@
 <p align="center">
-  <img src="assets/detailx-banner.svg" alt="DetailX — Every frame matters. AI video enhancement to 4K and 60 FPS." width="100%">
+  <img src="assets/detailx-banner.svg" alt="DetailX — Every frame matters. AI video super-resolution up to 4K–12K and 60 FPS." width="100%">
 </p>
 
 <p align="center">
   <strong>Sharper detail. Smoother motion. Inside your workflow.</strong><br>
-  AI video super-resolution and frame interpolation for creators, developers, and AI assistants.
+  AI video super-resolution (up to 4K–12K) and 60 FPS frame interpolation for creators, developers, and AI assistants.
 </p>
 
 <p align="center">
   <a href="https://www.detail-x.ai/">Website</a> ·
   <a href="https://www.detail-x.ai/video-upscaler/">Live comparisons</a> ·
+  <a href="https://www.detail-x.ai/compare/ai-video-upscalers/">5-Dim Benchmark</a> ·
+  <a href="https://www.detail-x.ai/api-mcp/">API &amp; MCP</a> ·
+  <a href="https://www.detail-x.ai/pricing/">Pricing</a> ·
   <a href="https://www.detail-x.ai/download">Desktop app</a> ·
   <a href="MCP.md">MCP guide</a> ·
   <a href="README.zh-CN.md">简体中文</a>
@@ -19,26 +22,29 @@
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/detailx-video-upscale-detailx-video-upscaler-js7z7s?v=e6d2fc4841a0f0abb6f3a5f8700ce295)](https://m8ven.ai/mcp/detailx-video-upscale-detailx-video-upscaler-js7z7s?s=readme)
 
-DetailX enhances existing video with **up to 4K super-resolution and 60 FPS frame interpolation**. Bring camera footage, older clips, or AI-generated video, choose the look you want, and compare the enhanced result against the original.
+DetailX enhances camera footage, archival clips, and AI-generated videos (Seedance, Kling, MiniMax H3, Wan) with **up to 4K–12K super-resolution and motion-compensated 60 FPS frame interpolation**, preserving natural skin/hair micro-textures and optical depth-of-field bokeh.
 
-Use the Web Studio, Windows/macOS desktop app, REST API, or a remote **OAuth MCP server** connected to your AI assistant. Cloud processing handles the enhancement, so a local inference GPU is not required.
+Across 32 real-world and AI-generated test clips evaluated over 5 visual dimensions, DetailX leads **17/19 measured metrics** — inspect synchronized results in the [5-Dimension AI Video Upscaler Benchmark](https://www.detail-x.ai/compare/ai-video-upscalers/).
 
-## What DetailX can do
+Use the **Web Studio**, native **Windows/macOS desktop app**, **Direct REST API** (`POST /api/v1/developer/generations`), or the **Official Streamable HTTP OAuth 2.1 MCP server** (22 tools). Cloud processing handles inference, so no local RTX GPU is required.
 
-| Capability | What you get |
-| --- | --- |
-| **Video super-resolution** | Output at 720p, 1080p, 2K, or 4K, with three detail levels to suit the source. |
-| **Frame interpolation** | Keep the source frame rate or choose 24, 30, or 60 FPS. |
-| **Natural detail enhancement** | Refine hair, skin, fabric, foliage, and material textures; inspect the result on real examples below. |
-| **Control over the look** | Color preservation, lighting correction, and optical-flow smoothing controls. |
-| **Preview and compare** | Single-frame previews and synchronized original/enhanced comparison in the visual workspace. |
-| **Slow motion** | 0.5× and 0.25× workflows in the Web/Desktop experience. |
-| **Batch workflows** | Submit multiple clips from the workspace and track accepted jobs in the background. |
-| **Assistant integration** | Find media, request quotes, submit authorized enhancements, and retrieve results through MCP. |
+## Engine modes & capabilities
+
+| Engine Mode | Best For | Resolutions & Controls |
+| --- | --- | --- |
+| **DetailX Professional** (`professional`, default) | Flagship skin, hair, fabric & foliage detail restoration with optical bokeh preservation | `720p`, `1080p`, `2K`, `4K` · `detail_enhance`, `light_correct`, `flow_smooth`, `trajectory_smooth` |
+| **DetailX Plus** (`plus`) | High-speed batch processing at **0.5× credit cost** | `720p`, `1080p`, `2K`, `4K` · `light_correct`, `flow_smooth`, `trajectory_smooth` |
+| **DetailX Cinema** (`cinema`) | Commercial post-production & **4K–12K** cinema upscaling (requires `≥ 1K` input: long edge `≥ 1920` or short edge `≥ 1080`) | `4K`, `6K`, `8K`, `10K`, `12K` · 5-level `cinema_sharpness` (`0` filmic → `0.75` default → `1.0` crisp) + `trajectory_smooth` |
+
+Additional workflow capabilities:
+- **Frame interpolation & slow motion**: Keep source FPS (`-1`) or output `24`, `30`, or `60 FPS`, plus `0.5×` and `0.25×` slow motion in Web/Desktop.
+- **Zero surcharge on controls**: All optional enhancement controls add **$0 extra fee**; failed or timed-out jobs refund 100% of DetailX credits.
+- **Preview, compare & batch**: Single-frame 4K preview, synchronized original/enhanced split-screen comparison, and up to 100-clip batch queues.
+- **Transparent pay-as-you-go**: Free sign-in trial (no card required) and integer credits (`$1 = 25 credits` on `detail-x.ai`; `¥1 = 80 credits` via Alipay/WeChat on `detail-x.cn`). See [Pricing & Cost Calculator](https://www.detail-x.ai/pricing/).
 
 ## See the difference
 
-These are original and enhanced frames from DetailX's public video examples. Open the [live comparisons](https://www.detail-x.ai/video-upscaler/) to judge motion, temporal consistency, and full-resolution detail; still images cannot demonstrate frame interpolation.
+These are original and enhanced frames from DetailX's public video examples. Open the [live 4K comparisons](https://www.detail-x.ai/video-upscaler/) to inspect motion stability, temporal consistency, and full-resolution detail; still images cannot demonstrate frame interpolation.
 
 | Original · 480p | DetailX · 4K / 60 FPS output |
 | :---: | :---: |
@@ -48,25 +54,17 @@ These are original and enhanced frames from DetailX's public video examples. Ope
 | :---: | :---: |
 | <img src="assets/portrait-original.jpg" alt="Original close-up portrait frame" width="360"> | <img src="assets/portrait-detailx.webp" alt="DetailX enhanced close-up portrait frame" width="360"> |
 
-## Why it fits your workflow
-
-- **Resolution and motion in one workflow.** Combine super-resolution and frame interpolation rather than passing clips through separate tools.
-- **Preview before a full render.** Inspect a representative frame and adjust enhancement settings in the visual workspace.
-- **Cloud compute, familiar tools.** Work from a browser, desktop, code, or an AI assistant; enhancement inference runs in the cloud.
-- **One DetailX account.** Web, direct API, and MCP use the same account, credit balance, and task history.
-- **Quotes before MCP generation.** Review the estimated credits before authorizing a render. Failed or timed-out enhancement jobs refund their precharge under the service's billing rules.
-- **Browser-based MCP authorization.** Connect without manually copying an API key. Manage or revoke connected clients from your DetailX account.
-
 ## Get started
 
 | Your workflow | Start here |
 | --- | --- |
-| Upload and enhance in a browser | [Open DetailX](https://www.detail-x.ai/) |
-| Work with local clips on Windows or macOS | [Download the desktop app](https://www.detail-x.ai/download) |
-| Enhance videos from an AI assistant | [MCP setup and usage](MCP.md) |
-| Add enhancement to an application | [Direct API and documentation](https://www.detail-x.ai/integrations/api) |
+| Upload, preview & enhance in a browser | [DetailX Web Studio & 4K Upscaler](https://www.detail-x.ai/video-upscaler/) |
+| Process local folders on Windows or macOS | [Download Desktop App](https://www.detail-x.ai/download) |
+| Integrate Direct REST API (`input_video_url`) or Official MCP | [REST API & MCP Ecosystem Hub](https://www.detail-x.ai/api-mcp/) |
+| Enhance videos from Claude Code, Codex, or Cursor | [Complete MCP Setup Guide](MCP.md) |
+| Compare measured quality across 5 dimensions | [2026 AI Video Upscalers Benchmark](https://www.detail-x.ai/compare/ai-video-upscalers/) |
 
-## Connect with MCP
+## Connect with Official MCP
 
 **Remote server URL — keep the trailing slash:**
 
@@ -74,7 +72,7 @@ These are original and enhanced frames from DetailX's public video examples. Ope
 https://www.detail-x.ai/api/v1/mcp/
 ```
 
-Transport: **Streamable HTTP**. Authentication: **browser OAuth with S256 PKCE**. A DetailX account is required; your MCP client manages its own OAuth credentials.
+Transport: **Streamable HTTP**. Authentication: **browser OAuth 2.1 with S256 PKCE** (no manual API key required). Listed on the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.DetailX-Video-Upscale%2Fdetailx-video-upscaler/versions/latest) (`io.github.DetailX-Video-Upscale/detailx-video-upscaler`) and [Glama](https://glama.ai/mcp/connectors/io.github.DetailX-Video-Upscale/detailx-video-upscaler).
 
 ### Codex
 
@@ -99,20 +97,21 @@ In the session, run `/mcp`, select `detailx`, and follow **Authenticate** to log
 
 > Use DetailX to show my credit balance and recent video assets. Do not generate anything yet.
 
-> Estimate enhancing my selected clip to 4K at 60 FPS. Show the source, settings, and credit quote before submitting.
+> Estimate enhancing my selected clip to 4K at 60 FPS using DetailX Professional with camera smoothing. Show the source, settings, and credit quote before submitting.
 
 > Proceed with that quoted enhancement once, then track the same task and give me its result link.
 
-Clients with local file, command, and network access can also upload a video through the official local upload helper. The assistant first discovers the current limits with `get_upload_instructions`; video bytes go directly to storage, not through MCP messages.
+Clients with local file, command, and network access can also upload videos through the official local multipart upload helper (`get_upload_instructions` + `get_local_upload_client`). Video bytes go directly to OSS, never through MCP JSON-RPC messages.
 
-Read the **[complete MCP guide](MCP.md)** for configuration files, local uploads, tools, quoting, retries, connection management, and troubleshooting. [中文接入指南](MCP.zh-CN.md).
+Read the **[complete MCP guide](MCP.md)** for configuration files, local uploads, 22-tool map, quoting, retries, connection management, and troubleshooting. [中文接入指南](MCP.zh-CN.md).
 
-## Practical notes
+## Official Ecosystem & Practical Notes
 
-Generation uses DetailX credits. Available parameters, quotes, capacity, upload limits, and expiry are determined by the live service; use `get_capabilities`, `get_generation_capacity`, and `get_upload_instructions` instead of hardcoding assumptions. Download results before their displayed expiry. Enhancement results depend on source quality and settings.
+- **Official MCP Registry**: `io.github.DetailX-Video-Upscale/detailx-video-upscaler` ([Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.DetailX-Video-Upscale%2Fdetailx-video-upscaler/versions/latest))
+- **Glama MCP Directory**: [DetailX Video Upscaler on Glama](https://glama.ai/mcp/connectors/io.github.DetailX-Video-Upscale/detailx-video-upscaler)
+- **Replicate Adapter**: [detailx-video-upscale/detailx-video-upscaler](https://replicate.com/detailx-video-upscale/detailx-video-upscaler)
+- **Hugging Face Space**: [detail-x/Video-Enhancement](https://huggingface.co/spaces/detail-x/Video-Enhancement)
 
-This repository contains product information, public comparison assets, and integration documentation. Video processing runs through the hosted DetailX service.
+Generation uses DetailX credits. Available parameters, quotes, capacity, upload limits, and expiry are determined by the live service (`get_capabilities`, `get_generation_capacity`, `get_upload_instructions`). This repository contains product documentation, public comparison assets, and MCP integration guides; video processing and the remote MCP server run inside the hosted DetailX service.
 
-[Website](https://www.detail-x.ai/) · [Help center](https://www.detail-x.ai/help) · [MCP connection page](https://www.detail-x.ai/integrations/mcp) · [Support](mailto:support@detail-x.ai)
-
-[![M8ven Score](https://m8ven.ai/badge/mcp/detailx-video-upscale-detailx-video-upscaler-js7z7s?v=e4b85e2b8691b19c469c12a3fac40d0d)](https://m8ven.ai/mcp/detailx-video-upscale-detailx-video-upscaler-js7z7s?s=readme)
+[Website](https://www.detail-x.ai/) · [API & MCP Hub](https://www.detail-x.ai/api-mcp/) · [Help center](https://www.detail-x.ai/help/website) · [Pricing](https://www.detail-x.ai/pricing/) · [Privacy](https://www.detail-x.ai/privacy/) · [Enterprise ZDR](https://www.detail-x.ai/zdr/) · [Terms](https://www.detail-x.ai/terms/) · [Support](mailto:support@detail-x.ai)
