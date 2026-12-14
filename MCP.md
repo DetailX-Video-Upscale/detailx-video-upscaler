@@ -1,6 +1,6 @@
 # Connect DetailX to your AI assistant
 
-[Product overview](README.md) · [简体中文](MCP.zh-CN.md) · [Online connection page](https://www.detail-x.ai/integrations/mcp)
+[Product overview](README.md) · [简体中文](MCP.zh-CN.md) · [API & MCP Hub](https://www.detail-x.ai/api-mcp/) · [Online connection page](https://www.detail-x.ai/integrations/mcp)
 
 DetailX provides a remote MCP server for discovering video assets, checking credits, quoting enhancements, submitting authorized jobs, and retrieving results.
 
@@ -82,14 +82,17 @@ A successful `get_account` or `list_uploads` call verifies the usable connection
 ## 3. Quote, authorize, and enhance
 
 1. Call `get_capabilities` and select an available input using `list_uploads` / `get_upload`.
-2. Choose output settings. Enhancement resolutions are `720p`, `1080p`, `2K`, and `4K`; FPS values are `-1` (keep source), `24`, `30`, and `60`. Query capabilities for current optional controls.
+2. Choose output settings:
+   - Processing `mode`: `professional` (DetailX Professional, default), `plus` (DetailX Plus, 0.5× credit cost), or `cinema` (DetailX Cinema, `4K`–`12K`, requires `≥ 1K` input video: long edge `≥ 1920` or short edge `≥ 1080`).
+   - `resolution`: `720p`, `1080p`, `2K`, `4K` (plus `6K`, `8K`, `10K`, `12K` in `cinema` or enabled tiers); `fps`: `-1` (keep source), `24`, `30`, and `60`.
+   - Optional controls ($0 extra fee): `detail_enhance` (`professional` only), `cinema_sharpness` (`0` / `0.25` / `0.5` / `0.75` / `1.0`, `cinema` only), `light_correct` & `flow_smooth` (`professional` & `plus`), and `trajectory_smooth` (camera smooth, all three modes). Query `get_capabilities` for live availability.
 3. Call `estimate_generation`. Show the source, parameters, `credits`, and `pricing_revision_id` to the user.
 4. After the user authorizes generation, call `create_generation` with the same parameters, the quote's `credits` as `expected_credits`, its `pricing_revision_id`, and a saved `idempotency_key`.
 5. Track that task with `get_generation` until it completes or fails. Return the result link when available; acceptance is not completion.
 
 Example conversation:
 
-> Estimate enhancing “interview.mp4” to 4K at 30 FPS with color preservation. Show me the quote before submitting.
+> Estimate enhancing “interview.mp4” in DetailX Professional mode to 4K at 30 FPS with detail enhancement and camera smoothing. Show me the quote before submitting.
 
 > Proceed once with that source, settings, and quote. Keep the idempotency key and check the same task until it finishes.
 
@@ -163,4 +166,4 @@ claude mcp remove --scope local detailx
 | Price changed | Obtain a new quote and approval before submitting. |
 | Capacity or rate limit reached | Check capacity and honor `Retry-After`; do not send repeated create requests. |
 
-[Back to DetailX](README.md) · [Online help](https://www.detail-x.ai/help/mcp) · [Support](mailto:support@detail-x.ai)
+[Back to DetailX](README.md) · [API & MCP Hub](https://www.detail-x.ai/api-mcp/) · [Online help](https://www.detail-x.ai/help/mcp) · [Support](mailto:support@detail-x.ai)
