@@ -17,6 +17,8 @@
 
 # DetailX Video Upscaler
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/detailx-video-upscale-detailx-video-upscaler-js7z7s?v=e6d2fc4841a0f0abb6f3a5f8700ce295)](https://m8ven.ai/mcp/detailx-video-upscale-detailx-video-upscaler-js7z7s?s=readme)
+
 DetailX enhances existing video with **up to 4K super-resolution and 60 FPS frame interpolation**. Bring camera footage, older clips, or AI-generated video, choose the look you want, and compare the enhanced result against the original.
 
 Use the Web Studio, Windows/macOS desktop app, REST API, or a remote **OAuth MCP server** connected to your AI assistant. Cloud processing handles the enhancement, so a local inference GPU is not required.
