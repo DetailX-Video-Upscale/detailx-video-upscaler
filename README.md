@@ -112,3 +112,5 @@ Generation uses DetailX credits. Available parameters, quotes, capacity, upload 
 This repository contains product information, public comparison assets, and integration documentation. Video processing runs through the hosted DetailX service.
 
 [Website](https://www.detail-x.ai/) · [Help center](https://www.detail-x.ai/help) · [MCP connection page](https://www.detail-x.ai/integrations/mcp) · [Support](mailto:support@detail-x.ai)
+
+[![M8ven Score](https://m8ven.ai/badge/mcp/detailx-video-upscale-detailx-video-upscaler-js7z7s?v=e4b85e2b8691b19c469c12a3fac40d0d)](https://m8ven.ai/mcp/detailx-video-upscale-detailx-video-upscaler-js7z7s?s=readme)
