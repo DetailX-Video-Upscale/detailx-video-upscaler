@@ -105,8 +105,10 @@ claude
 
 ## 官方生态与使用说明
 
+- **GitHub 官方组织**：[DetailX（`github.com/detailx-ai`）](https://github.com/detailx-ai)
 - **Official MCP Registry**：`io.github.DetailX-Video-Upscale/detailx-video-upscaler`（[官方条目](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.DetailX-Video-Upscale%2Fdetailx-video-upscaler/versions/latest)）
 - **Glama MCP 目录**：[DetailX Video Upscaler on Glama](https://glama.ai/mcp/connectors/io.github.DetailX-Video-Upscale/detailx-video-upscaler)
+- **Postman Public API Network**：[DetailX Public API Workspace](https://www.postman.com/detailx-video-upscale-1309706/detailx-public-api/overview)
 - **Replicate 适配器**：[detailx-video-upscale/detailx-video-upscaler](https://replicate.com/detailx-video-upscale/detailx-video-upscaler)
 - **Hugging Face Space**：[detail-x/Video-Enhancement](https://huggingface.co/spaces/detail-x/Video-Enhancement)
 
