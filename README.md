@@ -107,8 +107,10 @@ Read the **[complete MCP guide](MCP.md)** for configuration files, local uploads
 
 ## Official Ecosystem & Practical Notes
 
+- **Official GitHub Organization**: [DetailX (`github.com/detailx-ai`)](https://github.com/detailx-ai)
 - **Official MCP Registry**: `io.github.DetailX-Video-Upscale/detailx-video-upscaler` ([Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.DetailX-Video-Upscale%2Fdetailx-video-upscaler/versions/latest))
 - **Glama MCP Directory**: [DetailX Video Upscaler on Glama](https://glama.ai/mcp/connectors/io.github.DetailX-Video-Upscale/detailx-video-upscaler)
+- **Postman Public API Network**: [DetailX Public API Workspace](https://www.postman.com/detailx-video-upscale-1309706/detailx-public-api/overview)
 - **Replicate Adapter**: [detailx-video-upscale/detailx-video-upscaler](https://replicate.com/detailx-video-upscale/detailx-video-upscaler)
 - **Hugging Face Space**: [detail-x/Video-Enhancement](https://huggingface.co/spaces/detail-x/Video-Enhancement)
 
