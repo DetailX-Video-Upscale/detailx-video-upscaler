@@ -20,6 +20,8 @@
 
 # DetailX 视频超分与增强
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-detailx-video-upscale-detailx-video-upscaler-284ba148/badge.svg)](https://www.tensorblock.co/mcp/servers/github-detailx-video-upscale-detailx-video-upscaler-284ba148)
+
 DetailX 为实拍视频、老旧素材以及 AI 生成视频（即梦 Seedance、可灵 Kling、海螺 MiniMax H3、通义万相 Wan）提供最高 **4K–12K 超分辨率与 60 FPS 智能插帧**，自然还原肤质毛发与材质微纹理，保护光学景深焦外。
 
 在覆盖 32 组实拍与 AIGC 样本的 5 维量化评测中，DetailX 取得 **17/19 项第一**，可在 [5 维 AI 视频超分横评](https://www.detail-x.ai/compare/ai-video-upscalers/) 查看完整实测数据。
