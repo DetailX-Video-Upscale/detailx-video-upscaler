@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "detailx": {
+      "type": "http",
+      "url": "https://www.detail-x.ai/api/v1/mcp/"
+    }
+  }
+}
