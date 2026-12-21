@@ -22,6 +22,8 @@
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/detailx-video-upscale-detailx-video-upscaler-js7z7s?v=e6d2fc4841a0f0abb6f3a5f8700ce295)](https://m8ven.ai/mcp/detailx-video-upscale-detailx-video-upscaler-js7z7s?s=readme)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-detailx-video-upscale-detailx-video-upscaler-284ba148/badge.svg)](https://www.tensorblock.co/mcp/servers/github-detailx-video-upscale-detailx-video-upscaler-284ba148)
+
 DetailX enhances camera footage, archival clips, and AI-generated videos (Seedance, Kling, MiniMax H3, Wan) with **up to 4K–12K super-resolution and motion-compensated 60 FPS frame interpolation**, preserving natural skin/hair micro-textures and optical depth-of-field bokeh.
 
 Across 32 real-world and AI-generated test clips evaluated over 5 visual dimensions, DetailX leads **17/19 measured metrics** — inspect synchronized results in the [5-Dimension AI Video Upscaler Benchmark](https://www.detail-x.ai/compare/ai-video-upscalers/).
